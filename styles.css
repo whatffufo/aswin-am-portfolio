@@ -223,18 +223,25 @@ ul {
 }
 
 .brand-logo {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.35rem;
-  letter-spacing: -0.04em;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  line-height: 1;
 }
 
-.logo-dot {
-  color: var(--accent);
-  font-size: 1.65rem;
-  line-height: 0.8;
+.brand-logo-img {
+  display: block;
+  height: 26px;
+  width: auto;
+  transition: transform var(--transition), filter var(--transition);
+}
+
+.brand-logo-img-sm {
+  height: 23px;
+}
+
+.brand-logo:hover .brand-logo-img {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 12px rgba(200, 255, 46, 0.35));
 }
 
 .nav-links {
@@ -1591,6 +1598,10 @@ a.method-value:hover {
   .nav-links,
   .nav-cta {
     display: none;
+  }
+
+  .brand-logo-img {
+    height: 22px;
   }
 
   .menu-toggle {
