@@ -426,3 +426,36 @@ const yearEl = document.getElementById("year");
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
+
+// Desktop-Only Animated Custom Cursor (Enchanted Diamond Sword)
+const customCursor = document.getElementById("customCursor");
+const isFinePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (customCursor && isFinePointer) {
+  document.documentElement.classList.add("has-custom-cursor");
+
+  const interactiveSelector = 'a, button, [role="tab"], input, select, textarea, label, .project-card, .faq-trigger, .copy-btn, .filter-btn';
+
+  document.addEventListener("mousemove", (e) => {
+    customCursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    customCursor.classList.add("visible");
+    const isInteractive = Boolean(e.target.closest(interactiveSelector));
+    customCursor.classList.toggle("is-pointer", isInteractive);
+  });
+
+  document.addEventListener("mousedown", () => {
+    customCursor.classList.add("is-pressed");
+  });
+
+  document.addEventListener("mouseup", () => {
+    customCursor.classList.remove("is-pressed");
+  });
+
+  document.addEventListener("mouseleave", () => {
+    customCursor.classList.remove("visible");
+  });
+
+  document.addEventListener("mouseenter", () => {
+    customCursor.classList.add("visible");
+  });
+}
