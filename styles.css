@@ -1684,4 +1684,78 @@ a.method-value:hover {
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-track { animation: none; }
   .status-dot { animation: none; }
+  .custom-cursor-sprite { animation: none !important; }
+}
+
+/* =========================================================
+   DESKTOP-ONLY ANIMATED CUSTOM CURSOR (ENCHANTED SWORD)
+   ========================================================= */
+.custom-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor input,
+  html.has-custom-cursor select,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor label,
+  html.has-custom-cursor [role="tab"],
+  html.has-custom-cursor .project-card {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0);
+    transition: opacity 0.15s ease;
+    will-change: transform;
+  }
+
+  .custom-cursor.visible {
+    opacity: 1;
+  }
+
+  .custom-cursor-sprite {
+    width: 100%;
+    height: 100%;
+    background-image: url("cursors/sword-sprite.png");
+    background-repeat: no-repeat;
+    background-size: 288px 36px;
+    background-position: 0 0;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    transform-origin: 0 0;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    animation: swordEnchant 0.8s steps(8) infinite;
+    transition: transform 0.12s ease;
+  }
+
+  .custom-cursor.is-pointer .custom-cursor-sprite {
+    background-image: url("cursors/sword-pointer.png");
+    background-size: 36px 36px;
+    background-position: 0 0;
+    animation: none;
+    transform: scale(1.06);
+  }
+
+  .custom-cursor.is-pressed .custom-cursor-sprite {
+    transform: rotate(-14deg) scale(0.88);
+  }
+}
+
+@keyframes swordEnchant {
+  from { background-position: 0 0; }
+  to { background-position: -288px 0; }
 }
