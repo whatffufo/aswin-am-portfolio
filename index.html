@@ -139,8 +139,8 @@
         <li><a href="#work" class="nav-link">Client Work</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
         <li><a href="#tools" class="nav-link">Tools</a></li>
-        <li><a href="#faq" class="nav-link">FAQ</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -164,8 +164,8 @@
         <li><a href="#work" class="mobile-link"><span>02</span> Client Work</a></li>
         <li><a href="#experience" class="mobile-link"><span>03</span> Experience</a></li>
         <li><a href="#tools" class="mobile-link"><span>04</span> Tools &amp; AI</a></li>
-        <li><a href="#faq" class="mobile-link"><span>05</span> FAQ</a></li>
-        <li><a href="#contact" class="mobile-link"><span>06</span> Contact</a></li>
+        <li><a href="#contact" class="mobile-link"><span>05</span> Contact</a></li>
+        <li><a href="#faq" class="mobile-link"><span>06</span> FAQ</a></li>
       </ul>
       <div class="mobile-drawer-footer">
         <a href="Aswin-AM-Resume.pdf" download="Aswin-AM-Resume.pdf" class="btn btn-ghost btn-block">Download Resume (PDF)</a>
@@ -479,16 +479,89 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="section container" id="faq">
-      <div class="section-header reveal">
-        <span class="eyebrow mono">05 / FAQ</span>
-        <div class="section-header-row">
-          <h2 class="section-title">Common<br />Questions</h2>
-          <p class="section-desc">
-            Quick answers on how I work across Meta Ads, social media, graphic design, and e-commerce projects.
+    <!-- Contact Section -->
+    <section class="section container" id="contact">
+      <div class="contact-card reveal">
+        <div class="contact-left">
+          <span class="eyebrow mono accent">05 / GET IN TOUCH</span>
+          <h2 class="contact-title">Let&rsquo;s Build Your<br />Next Campaign<span class="text-accent">.</span></h2>
+          <p class="contact-desc">
+            Looking for a performance marketer, social media manager, or creative designer who can handle strategy through execution? Reach out directly.
           </p>
+
+          <div class="contact-methods">
+            <div class="contact-method">
+              <span class="method-label mono">EMAIL</span>
+              <div class="method-row">
+                <a href="mailto:aswinam.digitalpro@gmail.com" class="method-value">aswinam.digitalpro@gmail.com</a>
+                <button class="copy-btn" data-copy="aswinam.digitalpro@gmail.com" aria-label="Copy email address" title="Copy email">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <span class="method-label mono">PHONE / WHATSAPP</span>
+              <div class="method-row">
+                <a href="tel:+918590456494" class="method-value">+91 8590456494</a>
+                <button class="copy-btn" data-copy="+91 8590456494" aria-label="Copy phone number" title="Copy phone">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <span class="method-label mono">LINKEDIN</span>
+              <div class="method-row">
+                <a href="https://linkedin.com/in/aswin-am-" target="_blank" rel="noopener noreferrer" class="method-value">linkedin.com/in/aswin-am- &nearr;</a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <span class="method-label mono">SERVICE AREAS</span>
+              <span class="method-value">Nilambur &bull; Malappuram &bull; Kerala &amp; Remote</span>
+            </div>
+          </div>
         </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="senderName" class="mono">YOUR NAME</label>
+            <input type="text" id="senderName" name="name" placeholder="e.g. Rahul Menon" required />
+          </div>
+          <div class="form-group">
+            <label for="serviceType" class="mono">WHAT DO YOU NEED?</label>
+            <select id="serviceType" name="service">
+              <option value="Meta Ads & Performance Marketing">Meta Ads &amp; Performance Marketing</option>
+              <option value="Social Media Management">Social Media Management</option>
+              <option value="Graphic Design & Branding">Graphic Design &amp; Branding</option>
+              <option value="Shopify / WordPress Website">Shopify / WordPress Website</option>
+              <option value="Full-Time Role / Collaboration">Full-Time Role / Collaboration</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="projectMsg" class="mono">PROJECT DETAILS</label>
+            <textarea id="projectMsg" name="message" rows="4" placeholder="Tell me about your brand, goals, or timeline..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              <span>Send via WhatsApp</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </button>
+            <button type="button" id="sendEmailBtn" class="btn btn-ghost btn-block">Send via Email Instead</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ Section (Bottom & Center-Aligned on Desktop) -->
+    <section class="section section-faq container" id="faq">
+      <div class="section-header faq-header reveal">
+        <span class="eyebrow mono accent">06 / FAQ</span>
+        <h2 class="section-title">Common Questions</h2>
+        <p class="section-desc faq-desc">
+          Quick answers on how I work across Meta Ads, social media, graphic design, and e-commerce projects.
+        </p>
       </div>
 
       <div class="faq-list">
@@ -559,85 +632,10 @@
           </button>
           <div class="faq-panel">
             <div class="faq-panel-inner">
-              <p>Use the form below to send a quick message on <strong>WhatsApp</strong> or email me at <strong>aswinam.digitalpro@gmail.com</strong> with your brand goals, required services, or role details. We&rsquo;ll align on scope and next steps right away.</p>
+              <p>Use the <a href="#contact" class="faq-link">contact form above</a> to send a quick message on <strong>WhatsApp</strong> or email me at <strong>aswinam.digitalpro@gmail.com</strong> with your brand goals, required services, or role details. We&rsquo;ll align on scope and next steps right away.</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section container" id="contact">
-      <div class="contact-card reveal">
-        <div class="contact-left">
-          <span class="eyebrow mono accent">06 / GET IN TOUCH</span>
-          <h2 class="contact-title">Let&rsquo;s Build Your<br />Next Campaign<span class="text-accent">.</span></h2>
-          <p class="contact-desc">
-            Looking for a performance marketer, social media manager, or creative designer who can handle strategy through execution? Reach out directly.
-          </p>
-
-          <div class="contact-methods">
-            <div class="contact-method">
-              <span class="method-label mono">EMAIL</span>
-              <div class="method-row">
-                <a href="mailto:aswinam.digitalpro@gmail.com" class="method-value">aswinam.digitalpro@gmail.com</a>
-                <button class="copy-btn" data-copy="aswinam.digitalpro@gmail.com" aria-label="Copy email address" title="Copy email">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="contact-method">
-              <span class="method-label mono">PHONE / WHATSAPP</span>
-              <div class="method-row">
-                <a href="tel:+918590456494" class="method-value">+91 8590456494</a>
-                <button class="copy-btn" data-copy="+91 8590456494" aria-label="Copy phone number" title="Copy phone">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="contact-method">
-              <span class="method-label mono">LINKEDIN</span>
-              <div class="method-row">
-                <a href="https://linkedin.com/in/aswin-am-" target="_blank" rel="noopener noreferrer" class="method-value">linkedin.com/in/aswin-am- &nearr;</a>
-              </div>
-            </div>
-
-            <div class="contact-method">
-              <span class="method-label mono">SERVICE AREAS</span>
-              <span class="method-value">Nilambur &bull; Malappuram &bull; Kerala &amp; Remote</span>
-            </div>
-          </div>
-        </div>
-
-        <form class="contact-form" id="contactForm">
-          <div class="form-group">
-            <label for="senderName" class="mono">YOUR NAME</label>
-            <input type="text" id="senderName" name="name" placeholder="e.g. Rahul Menon" required />
-          </div>
-          <div class="form-group">
-            <label for="serviceType" class="mono">WHAT DO YOU NEED?</label>
-            <select id="serviceType" name="service">
-              <option value="Meta Ads & Performance Marketing">Meta Ads &amp; Performance Marketing</option>
-              <option value="Social Media Management">Social Media Management</option>
-              <option value="Graphic Design & Branding">Graphic Design &amp; Branding</option>
-              <option value="Shopify / WordPress Website">Shopify / WordPress Website</option>
-              <option value="Full-Time Role / Collaboration">Full-Time Role / Collaboration</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="projectMsg" class="mono">PROJECT DETAILS</label>
-            <textarea id="projectMsg" name="message" rows="4" placeholder="Tell me about your brand, goals, or timeline..." required></textarea>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary btn-block btn-lg">
-              <span>Send via WhatsApp</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-            </button>
-            <button type="button" id="sendEmailBtn" class="btn btn-ghost btn-block">Send via Email Instead</button>
-          </div>
-        </form>
       </div>
     </section>
   </main>
