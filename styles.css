@@ -1963,3 +1963,112 @@ body::after {
 }
 
 /* === IOS LIQUID GLASS EXPERIMENT END === */
+
+/* === PREMIUM TYPOGRAPHY EXPERIMENT START === */
+/* Remove this block to revert fonts back to Satoshi + JetBrains Mono */
+
+:root {
+  --font-display: 'Clash Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Softer, refined luxury agency micro-labels instead of boxy monospace */
+.mono {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.mono-dim {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  color: var(--text-dim);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.hero-location {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.tag-list li,
+.project-tags span,
+.pill-outline,
+.project-idx,
+.exp-date,
+.edu-meta,
+.method-label,
+.form-group label,
+.footer-copy {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.tag-list li,
+.project-tags span {
+  font-size: 0.74rem;
+}
+
+.pill-outline {
+  font-size: 0.78rem;
+}
+
+.project-poster-sub {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.72;
+  letter-spacing: -0.005em;
+}
+
+.service-card p,
+.project-body p,
+.exp-list li,
+.faq-panel-inner p {
+  line-height: 1.68;
+}
+
+.nav-link {
+  font-weight: 500;
+  font-size: 0.89rem;
+  letter-spacing: -0.005em;
+}
+
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.marquee-track {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+/* === PREMIUM TYPOGRAPHY EXPERIMENT END === */
