@@ -2072,3 +2072,18 @@ body {
 }
 
 /* === PREMIUM TYPOGRAPHY EXPERIMENT END === */
+
+/* Lenis Smooth Scrolling Compatibility */
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
