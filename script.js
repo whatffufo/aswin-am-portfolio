@@ -257,12 +257,14 @@ function openProjectModal(project) {
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("no-scroll");
+  if (window.__lenis) window.__lenis.stop();
 }
 
 function closeProjectModal() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("no-scroll");
+  if (window.__lenis) window.__lenis.start();
 }
 
 projectsGrid?.addEventListener("click", (e) => {
@@ -291,6 +293,9 @@ function setMenuState(isOpen) {
   mobileDrawer?.classList.toggle("open", isOpen);
   mobileDrawer?.setAttribute("aria-hidden", String(!isOpen));
   document.body.classList.toggle("no-scroll", isOpen);
+  if (window.__lenis) {
+    isOpen ? window.__lenis.stop() : window.__lenis.start();
+  }
 }
 
 menuToggle?.addEventListener("click", () => {
@@ -457,5 +462,44 @@ if (customCursor && isFinePointer) {
 
   document.addEventListener("mouseenter", () => {
     customCursor.classList.add("visible");
+  });
+}
+
+// Butter-Smooth Momentum Scrolling (Lenis)
+const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (typeof Lenis !== "undefined" && !prefersReducedMotion) {
+  const lenis = new Lenis({
+    duration: 1.15,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 0.95,
+    touchMultiplier: 1.4,
+    infinite: false
+  });
+  window.__lenis = lenis;
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  // Smooth anchor navigation with floating header offset
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetId = anchor.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      if (targetId === "#top") {
+        e.preventDefault();
+        lenis.scrollTo(0, { duration: 1.1 });
+        return;
+      }
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        lenis.scrollTo(targetEl, { offset: -86, duration: 1.1 });
+      }
+    });
   });
 }
